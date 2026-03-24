@@ -1,0 +1,107 @@
+<section id="nn-brand-story">
+  <div class="nn-brand-story-inner">
+    <!-- Media Column -->
+    <div class="nn-media-col">
+      <div class="nn-media-wrap">
+        {%- if section.settings.story_image != blank -%}
+          <img
+            src="{{ section.settings.story_image | image_url: width: 900 }}"
+            alt="{{ section.settings.story_image.alt | escape }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          {{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      <div class="nn-media-quote">
+        <p>{{ section.settings.pull_quote | default: '"The thread that binds millennia of craftsmanship."' }}</p>
+      </div>
+    </div>
+
+    <!-- Content Column -->
+    <div class="nn-content-col">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="nn-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <div class="nn-brand-story-text">
+        {%- if section.settings.paragraph1 != blank -%}
+          <p>{{ section.settings.paragraph1 }}</p>
+        {%- endif -%}
+        {%- if section.settings.paragraph2 != blank -%}
+          <p>{{ section.settings.paragraph2 }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link }}" class="nn-link-arrow">
+          {{ section.settings.cta_label }}
+          <span class="nn-arrow-line"></span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN Brand Story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story Image"
+    },
+    {
+      "type": "text",
+      "id": "pull_quote",
+      "label": "Pull Quote",
+      "default": "\"The thread that binds millennia of craftsmanship.\""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "The Art of the Nile"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Woven from the Earth, Blessed by the Sun."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph1",
+      "label": "Paragraph 1",
+      "default": "Our journey begins in the fertile silt of the Nile Delta, where the unique climate produces Giza cotton—the longest, strongest, and finest fiber known to man."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph2",
+      "label": "Paragraph 2",
+      "default": "At Nile & Noon, we don't just make clothing; we archive a culture. Each garment is a collaboration between Cairo's master tailors and modern designers, blending the monumental weight of Egyptian heritage with the fluid ease of contemporary life."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Label",
+      "default": "Our Craftsmanship"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NN Brand Story"
+    }
+  ]
+}
+{% endschema %}

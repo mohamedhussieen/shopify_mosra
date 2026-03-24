@@ -1,0 +1,116 @@
+<section id="nn-product-grid">
+  <div class="nn-product-grid-inner">
+
+    <!-- Section Header -->
+    <div class="nn-section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="nn-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2>{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.view_all_label != blank and section.settings.view_all_link != blank -%}
+        <a href="{{ section.settings.view_all_link }}" class="nn-view-all">{{ section.settings.view_all_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <!-- Product Grid -->
+    <div class="nn-product-grid-list">
+      {%- assign product_collection = collections[section.settings.collection] -%}
+      {%- if product_collection != blank and product_collection.products.size > 0 -%}
+        {%- assign max_products = section.settings.max_products | default: 4 -%}
+        {%- for product in product_collection.products limit: max_products -%}
+          <div class="nn-product-card">
+            <div class="nn-product-img-wrap">
+              {%- if product.featured_image != blank -%}
+                <img
+                  src="{{ product.featured_image | image_url: width: 600 }}"
+                  alt="{{ product.featured_image.alt | escape | default: product.title }}"
+                  loading="lazy"
+                  width="600"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+              <div class="nn-product-overlay"></div>
+              <a href="{{ product.url }}" class="nn-quick-buy">{{ section.settings.quick_buy_label | default: 'Quick Buy' }}</a>
+            </div>
+            <h3 class="nn-product-title">{{ product.title }}</h3>
+            <p class="nn-product-price">{{ product.price | money }}</p>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <div class="nn-product-card">
+            <div class="nn-product-img-wrap">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+              <div class="nn-product-overlay"></div>
+              <a href="#" class="nn-quick-buy">Quick Buy</a>
+            </div>
+            <h3 class="nn-product-title">Sample Product {{ i }}</h3>
+            <p class="nn-product-price">EGP 2,000</p>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN Product Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Curation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "The Heritage Series"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Number of Products",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View All Label",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "text",
+      "id": "quick_buy_label",
+      "label": "Quick Buy Label",
+      "default": "Quick Buy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NN Product Grid"
+    }
+  ]
+}
+{% endschema %}

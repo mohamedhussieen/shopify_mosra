@@ -1,0 +1,75 @@
+<section id="nn-instagram">
+  <div class="nn-instagram-header">
+    <h2>{{ section.settings.heading | default: 'Seen in the Wild' }}</h2>
+    {%- if section.settings.instagram_handle != blank -%}
+      <a href="https://instagram.com/{{ section.settings.instagram_handle | remove: '@' }}" target="_blank" rel="noopener noreferrer">
+        @{{ section.settings.instagram_handle | remove: '@' }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="nn-instagram-strip">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'image' -%}
+        <div class="nn-instagram-item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="{{ block.settings.image.alt | escape | default: 'Instagram photo' }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN Instagram Gallery",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Seen in the Wild"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "Instagram Handle",
+      "default": "@nileandnoon"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NN Instagram Gallery",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

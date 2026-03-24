@@ -1,0 +1,1035 @@
+/* ================================================
+   NILE & NOON — Custom Theme Styles
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:wght@300;400;500;600&display=swap');
+
+/* ---- Design Tokens ---- */
+:root {
+  --nn-primary:          #002046;
+  --nn-primary-dark:     #001b3d;
+  --nn-primary-mid:      #1b365d;
+  --nn-secondary:        #705b32;
+  --nn-secondary-light:  #dfc391;
+  --nn-secondary-fixed:  #fcdfab;
+  --nn-bg:               #fbf9f4;
+  --nn-bg-low:           #f5f3ee;
+  --nn-bg-container:     #f0eee9;
+  --nn-bg-high:          #eae8e3;
+  --nn-bg-highest:       #e4e2dd;
+  --nn-on-surface:       #1b1c19;
+  --nn-on-surface-var:   #44474e;
+  --nn-outline:          #74777f;
+  --nn-outline-var:      #c4c6cf;
+  --nn-white:            #ffffff;
+  --nn-font-headline:    'Noto Serif', serif;
+  --nn-font-body:        'Work Sans', sans-serif;
+  --nn-aew:              cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Global Base ---- */
+.nn-root {
+  font-family: var(--nn-font-body);
+  background-color: var(--nn-bg);
+  color: var(--nn-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==============================================================
+   TOP APP BAR / HEADER — #nn-header
+   ============================================================== */
+#nn-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background-color: var(--nn-bg);
+  border: none;
+}
+
+#nn-header .nn-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  max-width: 1536px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+#nn-header .nn-brand {
+  font-family: var(--nn-font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nn-primary);
+  text-decoration: none;
+}
+
+#nn-header nav {
+  display: none;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  #nn-header nav {
+    display: flex;
+  }
+}
+
+#nn-header nav a {
+  font-family: var(--nn-font-headline);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  color: var(--nn-primary);
+  opacity: 0.8;
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+#nn-header nav a.nn-nav-active {
+  color: var(--nn-secondary);
+  opacity: 1;
+  border-bottom: 1px solid var(--nn-secondary);
+  padding-bottom: 0.25rem;
+}
+
+#nn-header nav a:hover {
+  color: var(--nn-secondary);
+  opacity: 1;
+}
+
+#nn-header .nn-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: var(--nn-primary);
+}
+
+#nn-header .nn-header-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  transition: color 0.2s ease;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+#nn-header .nn-header-actions button:hover {
+  color: var(--nn-secondary);
+}
+
+#nn-header .nn-header-actions .nn-cart-count {
+  position: relative;
+}
+
+#nn-header .nn-header-actions .nn-cart-count .nn-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--nn-secondary);
+  color: #fff;
+  font-size: 0.625rem;
+  font-family: var(--nn-font-body);
+  font-weight: 600;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#nn-header .nn-header-divider {
+  height: 1px;
+  width: 100%;
+  background-color: var(--nn-bg-low);
+}
+
+/* Material Icons usage */
+.nn-icon {
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-style: normal;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ==============================================================
+   HERO BANNER — #nn-hero
+   ============================================================== */
+#nn-hero {
+  position: relative;
+  height: 921px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+#nn-hero .nn-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+#nn-hero .nn-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+#nn-hero .nn-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,32,70,0.6), transparent);
+}
+
+#nn-hero .nn-hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1536px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+#nn-hero .nn-hero-inner {
+  max-width: 42rem;
+}
+
+#nn-hero .nn-hero-eyebrow {
+  font-family: var(--nn-font-body);
+  color: var(--nn-secondary);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+  font-size: 0.875rem;
+}
+
+#nn-hero h1 {
+  font-family: var(--nn-font-headline);
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: var(--nn-white);
+  margin-bottom: 2rem;
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  #nn-hero h1 { font-size: clamp(4rem, 8vw, 7rem); }
+}
+@media (min-width: 1024px) {
+  #nn-hero h1 { font-size: 5rem; }
+}
+
+#nn-hero .nn-hero-desc {
+  color: rgba(255,255,255,0.9);
+  font-size: 1.125rem;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  max-width: 32rem;
+  line-height: 1.7;
+}
+
+#nn-hero .nn-hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ==============================================================
+   BUTTONS — Reusable
+   ============================================================== */
+.nn-btn-primary {
+  padding: 1rem 2.5rem;
+  background-color: var(--nn-primary);
+  color: var(--nn-white);
+  font-family: var(--nn-font-body);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.nn-btn-primary:hover {
+  background-color: rgba(0,32,70,0.9);
+  color: var(--nn-white);
+}
+
+.nn-btn-outline-white {
+  padding: 1rem 2.5rem;
+  background-color: transparent;
+  color: var(--nn-white);
+  font-family: var(--nn-font-body);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  border: 1px solid var(--nn-white);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nn-btn-outline-white:hover {
+  background-color: var(--nn-white);
+  color: var(--nn-primary);
+}
+
+/* ==============================================================
+   BRAND STORY — #nn-brand-story
+   ============================================================== */
+#nn-brand-story {
+  background-color: var(--nn-bg);
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  #nn-brand-story { padding: 8rem 0; }
+}
+
+#nn-brand-story .nn-brand-story-inner {
+  max-width: 1536px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  #nn-brand-story .nn-brand-story-inner {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+#nn-brand-story .nn-media-col {
+  position: relative;
+  order: 2;
+}
+
+@media (min-width: 1024px) {
+  #nn-brand-story .nn-media-col { order: 1; }
+}
+
+#nn-brand-story .nn-media-wrap {
+  position: relative;
+  aspect-ratio: 4/5;
+}
+
+#nn-brand-story .nn-media-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(252, 223, 171, 0.05);
+  pointer-events: none;
+}
+
+#nn-brand-story .nn-media-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#nn-brand-story .nn-media-quote {
+  display: none;
+  position: absolute;
+  bottom: -2rem;
+  right: -2rem;
+  width: 12rem;
+  height: 12rem;
+  background-color: var(--nn-bg-low);
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  #nn-brand-story .nn-media-quote { display: block; }
+}
+
+#nn-brand-story .nn-media-quote p {
+  font-family: var(--nn-font-headline);
+  color: var(--nn-primary);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+#nn-brand-story .nn-content-col {
+  order: 1;
+}
+
+@media (min-width: 1024px) {
+  #nn-brand-story .nn-content-col {
+    order: 2;
+    padding-left: 3rem;
+  }
+}
+
+#nn-brand-story .nn-eyebrow {
+  font-family: var(--nn-font-body);
+  color: var(--nn-secondary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+#nn-brand-story h2 {
+  font-family: var(--nn-font-headline);
+  color: var(--nn-primary);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+#nn-brand-story .nn-brand-story-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: var(--nn-on-surface-var);
+  line-height: 1.7;
+  font-size: 1.125rem;
+  font-weight: 300;
+}
+
+#nn-brand-story .nn-link-arrow {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  color: var(--nn-secondary);
+  font-family: var(--nn-font-body);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  gap: 0.5rem;
+}
+
+#nn-brand-story .nn-link-arrow .nn-arrow-line {
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  background-color: var(--nn-secondary);
+  transition: width 0.3s ease;
+}
+
+#nn-brand-story .nn-link-arrow:hover .nn-arrow-line {
+  width: 4rem;
+}
+
+/* ==============================================================
+   PRODUCT GRID — #nn-product-grid
+   ============================================================== */
+#nn-product-grid {
+  background-color: var(--nn-bg-low);
+  padding: 6rem 0;
+}
+
+#nn-product-grid .nn-product-grid-inner {
+  max-width: 1536px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+#nn-product-grid .nn-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  #nn-product-grid .nn-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+#nn-product-grid .nn-section-header .nn-eyebrow {
+  font-family: var(--nn-font-body);
+  color: var(--nn-secondary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+#nn-product-grid .nn-section-header h2 {
+  font-family: var(--nn-font-headline);
+  color: var(--nn-primary);
+  font-size: 2.25rem;
+}
+
+#nn-product-grid .nn-view-all {
+  color: var(--nn-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.5rem;
+  font-family: var(--nn-font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#nn-product-grid .nn-product-grid-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  #nn-product-grid .nn-product-grid-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  #nn-product-grid .nn-product-grid-list {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 3rem;
+  }
+}
+
+/* Product Card */
+.nn-product-card {
+  cursor: pointer;
+  position: relative;
+}
+
+.nn-product-card .nn-product-img-wrap {
+  position: relative;
+  aspect-ratio: 3/4;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  background-color: var(--nn-bg-highest);
+}
+
+.nn-product-card .nn-product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.nn-product-card:hover .nn-product-img-wrap img {
+  transform: scale(1.05);
+}
+
+.nn-product-card .nn-product-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0,32,70,0);
+  transition: background-color 0.3s ease;
+}
+
+.nn-product-card:hover .nn-product-overlay {
+  background-color: rgba(0,32,70,0.05);
+}
+
+.nn-product-card .nn-quick-buy {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background-color: var(--nn-primary);
+  color: var(--nn-white);
+  font-family: var(--nn-font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nn-product-card:hover .nn-quick-buy {
+  opacity: 1;
+}
+
+.nn-product-card .nn-product-title {
+  font-family: var(--nn-font-headline);
+  font-size: 1.125rem;
+  color: var(--nn-primary);
+  margin-bottom: 0.25rem;
+}
+
+.nn-product-card .nn-product-price {
+  font-family: var(--nn-font-body);
+  color: var(--nn-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ==============================================================
+   COLLECTION CALLOUTS — #nn-collection-callouts
+   ============================================================== */
+#nn-collection-callouts {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  #nn-collection-callouts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.nn-callout-item {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+}
+
+.nn-callout-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.nn-callout-item:hover img {
+  transform: scale(1.1);
+}
+
+.nn-callout-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+}
+
+.nn-callout-overlay.nn-overlay-primary {
+  background-color: rgba(0,32,70,0.2);
+}
+
+.nn-callout-overlay.nn-overlay-secondary {
+  background-color: rgba(112,91,50,0.2);
+}
+
+.nn-callout-overlay h3 {
+  font-family: var(--nn-font-headline);
+  font-size: 2.25rem;
+  color: var(--nn-white);
+  margin-bottom: 1.5rem;
+}
+
+.nn-callout-overlay p {
+  color: rgba(255,255,255,0.9);
+  max-width: 24rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.nn-callout-overlay a {
+  padding: 0.75rem 2rem;
+  background-color: var(--nn-white);
+  color: var(--nn-primary);
+  font-family: var(--nn-font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nn-callout-overlay a:hover {
+  background-color: var(--nn-secondary);
+  color: var(--nn-white);
+}
+
+/* ==============================================================
+   JOURNAL — #nn-journal
+   ============================================================== */
+#nn-journal {
+  padding: 6rem 0;
+  background-color: var(--nn-bg);
+}
+
+#nn-journal .nn-journal-inner {
+  max-width: 1536px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+#nn-journal .nn-journal-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+#nn-journal .nn-journal-header .nn-eyebrow {
+  font-family: var(--nn-font-body);
+  color: var(--nn-secondary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+#nn-journal .nn-journal-header h2 {
+  font-family: var(--nn-font-headline);
+  color: var(--nn-primary);
+  font-size: 2.25rem;
+}
+
+#nn-journal .nn-journal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  #nn-journal .nn-journal-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.nn-article {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nn-article .nn-article-img {
+  aspect-ratio: 16/10;
+  background-color: var(--nn-bg-high);
+  overflow: hidden;
+}
+
+.nn-article .nn-article-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nn-article .nn-article-meta {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--nn-secondary);
+  font-weight: 700;
+}
+
+.nn-article h3 {
+  font-family: var(--nn-font-headline);
+  font-size: 1.5rem;
+  color: var(--nn-primary);
+  line-height: 1.3;
+}
+
+.nn-article .nn-article-excerpt {
+  color: var(--nn-on-surface-var);
+  font-weight: 300;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==============================================================
+   INSTAGRAM GALLERY — #nn-instagram
+   ============================================================== */
+#nn-instagram {
+  padding: 6rem 0;
+  background-color: var(--nn-bg-low);
+  overflow: hidden;
+}
+
+#nn-instagram .nn-instagram-header {
+  padding: 0 2rem;
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+#nn-instagram .nn-instagram-header h2 {
+  font-family: var(--nn-font-headline);
+  font-size: 1.875rem;
+  color: var(--nn-primary);
+}
+
+#nn-instagram .nn-instagram-header a {
+  color: var(--nn-secondary);
+  font-family: var(--nn-font-body);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+#nn-instagram .nn-instagram-strip {
+  display: flex;
+  gap: 1rem;
+  padding: 0 2rem;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+#nn-instagram .nn-instagram-strip::-webkit-scrollbar {
+  display: none;
+}
+
+#nn-instagram .nn-instagram-item {
+  flex: none;
+  width: 18rem;
+  aspect-ratio: 1;
+  background-color: var(--nn-white);
+  overflow: hidden;
+}
+
+#nn-instagram .nn-instagram-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+#nn-instagram .nn-instagram-item:hover img {
+  transform: scale(1.05);
+}
+
+/* ==============================================================
+   NEWSLETTER — #nn-newsletter
+   ============================================================== */
+#nn-newsletter {
+  padding: 6rem 0;
+  background-color: var(--nn-primary);
+  color: var(--nn-white);
+}
+
+#nn-newsletter .nn-newsletter-inner {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+#nn-newsletter h2 {
+  font-family: var(--nn-font-headline);
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+}
+
+#nn-newsletter .nn-newsletter-desc {
+  color: #aec7f7;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  font-size: 1.125rem;
+}
+
+#nn-newsletter form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  #nn-newsletter form {
+    flex-direction: row;
+  }
+}
+
+#nn-newsletter input[type="email"] {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--nn-outline);
+  color: var(--nn-white);
+  padding: 0.75rem 0;
+  font-family: var(--nn-font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+#nn-newsletter input[type="email"]::placeholder {
+  color: rgba(214, 227, 255, 0.5);
+}
+
+#nn-newsletter input[type="email"]:focus {
+  border-bottom-color: var(--nn-white);
+}
+
+#nn-newsletter .nn-subscribe-btn {
+  background-color: var(--nn-secondary);
+  color: var(--nn-white);
+  border: none;
+  padding: 0.75rem 2.5rem;
+  font-family: var(--nn-font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#nn-newsletter .nn-subscribe-btn:hover {
+  background-color: var(--nn-secondary-light);
+  color: #261900;
+}
+
+/* ==============================================================
+   CUSTOM FOOTER — #nn-footer
+   ============================================================== */
+#nn-footer {
+  background-color: var(--nn-bg-low);
+}
+
+#nn-footer .nn-footer-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  padding: 4rem 2rem;
+  max-width: 1536px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  #nn-footer .nn-footer-inner {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+#nn-footer .nn-footer-brand {
+  font-family: var(--nn-font-headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--nn-primary);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+#nn-footer .nn-footer-desc {
+  font-family: var(--nn-font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--nn-on-surface-var);
+  max-width: 18rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+#nn-footer .nn-footer-socials {
+  display: flex;
+  gap: 1rem;
+  color: var(--nn-on-surface-var);
+}
+
+#nn-footer .nn-footer-col h4 {
+  font-family: var(--nn-font-body);
+  font-weight: 700;
+  color: var(--nn-primary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+}
+
+#nn-footer .nn-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#nn-footer .nn-footer-col ul li a {
+  font-family: var(--nn-font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--nn-on-surface-var);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25rem;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+#nn-footer .nn-footer-col ul li a:hover {
+  color: var(--nn-secondary);
+  text-decoration-color: var(--nn-secondary);
+}
+
+#nn-footer .nn-footer-bottom {
+  border-top: 1px solid rgba(196,198,207,0.3);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--nn-on-surface-var);
+  font-family: var(--nn-font-body);
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  #nn-footer .nn-footer-bottom {
+    flex-direction: row;
+    gap: 0;
+  }
+}
+
+/* Main content offset to account for fixed header */
+body.nn-active-theme main {
+  padding-top: 72px;
+}
+
+/* Existing Shopify sections override — hide them when our custom sections are active */
+.nn-hide-shopify {
+  display: none !important;
+}

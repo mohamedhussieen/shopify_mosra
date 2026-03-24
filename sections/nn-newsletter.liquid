@@ -1,0 +1,64 @@
+<section id="nn-newsletter">
+  <div class="nn-newsletter-inner">
+    {%- if section.settings.heading != blank -%}
+      <h2>{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <p class="nn-newsletter-desc">{{ section.settings.description }}</p>
+    {%- endif -%}
+
+    {%- form 'customer', id: 'nn-newsletter-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <form>
+        <input
+          type="email"
+          name="contact[email]"
+          placeholder="{{ section.settings.placeholder | default: 'Email Address' }}"
+          required
+          autocomplete="email"
+          aria-label="{{ section.settings.placeholder | default: 'Email Address' }}"
+        >
+        <button type="submit" class="nn-subscribe-btn">
+          {{ section.settings.button_label | default: 'Subscribe' }}
+        </button>
+      </form>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NN Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join The Journal"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Receive occasional dispatches on heritage, style, and exclusive collection launches."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input Placeholder",
+      "default": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Subscribe"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NN Newsletter"
+    }
+  ]
+}
+{% endschema %}

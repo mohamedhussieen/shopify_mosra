@@ -1,0 +1,120 @@
+<section id="nn-collection-callouts">
+
+  <!-- Callout 1 -->
+  <div class="nn-callout-item">
+    {%- if section.settings.callout1_image != blank -%}
+      <img
+        src="{{ section.settings.callout1_image | image_url: width: 1200 }}"
+        alt="{{ section.settings.callout1_image.alt | escape }}"
+        loading="lazy"
+      >
+    {%- else -%}
+      {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    <div class="nn-callout-overlay nn-overlay-primary">
+      <h3>{{ section.settings.callout1_heading | default: 'Linen Essentials' }}</h3>
+      <p>{{ section.settings.callout1_text | default: 'The foundational garments of the desert modern wardrobe. Light, airy, and eternal.' }}</p>
+      {%- if section.settings.callout1_cta_label != blank -%}
+        <a href="{{ section.settings.callout1_cta_link }}">{{ section.settings.callout1_cta_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Callout 2 -->
+  <div class="nn-callout-item">
+    {%- if section.settings.callout2_image != blank -%}
+      <img
+        src="{{ section.settings.callout2_image | image_url: width: 1200 }}"
+        alt="{{ section.settings.callout2_image.alt | escape }}"
+        loading="lazy"
+      >
+    {%- else -%}
+      {{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    <div class="nn-callout-overlay nn-overlay-secondary">
+      <h3>{{ section.settings.callout2_heading | default: 'Modern Tailoring' }}</h3>
+      <p>{{ section.settings.callout2_text | default: 'Structure without rigidity. Precision cuts for the contemporary scribe.' }}</p>
+      {%- if section.settings.callout2_cta_label != blank -%}
+        <a href="{{ section.settings.callout2_cta_link }}">{{ section.settings.callout2_cta_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "NN Collection Callouts",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Callout 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "callout1_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "callout1_heading",
+      "label": "Heading",
+      "default": "Linen Essentials"
+    },
+    {
+      "type": "textarea",
+      "id": "callout1_text",
+      "label": "Text",
+      "default": "The foundational garments of the desert modern wardrobe. Light, airy, and eternal."
+    },
+    {
+      "type": "text",
+      "id": "callout1_cta_label",
+      "label": "Button Label",
+      "default": "Explore Linen"
+    },
+    {
+      "type": "url",
+      "id": "callout1_cta_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Callout 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "callout2_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "callout2_heading",
+      "label": "Heading",
+      "default": "Modern Tailoring"
+    },
+    {
+      "type": "textarea",
+      "id": "callout2_text",
+      "label": "Text",
+      "default": "Structure without rigidity. Precision cuts for the contemporary scribe."
+    },
+    {
+      "type": "text",
+      "id": "callout2_cta_label",
+      "label": "Button Label",
+      "default": "Shop Tailoring"
+    },
+    {
+      "type": "url",
+      "id": "callout2_cta_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NN Collection Callouts"
+    }
+  ]
+}
+{% endschema %}
