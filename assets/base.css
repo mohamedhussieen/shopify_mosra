@@ -5190,3 +5190,226 @@ body {
     opacity: 1;
   }
 }
+
+/* Homepage editorial direction */
+
+main[data-template*='index'] {
+  background: #f8f5ef;
+}
+
+main[data-template*='index'] :is(h1, h2, h3, h4) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+main[data-template*='index'] .hero-wrapper {
+  padding-inline: 0;
+}
+
+main[data-template*='index'] .hero__container {
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 88svh;
+}
+
+main[data-template*='index'] .hero__container::after {
+  height: 55%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.3) 36%, rgba(0, 0, 0, 0) 72%);
+}
+
+main[data-template*='index'] .hero__content-wrapper {
+  max-width: min(34rem, 100%);
+  padding: 4rem 2.5rem;
+  align-self: end;
+}
+
+main[data-template*='index'] .hero__content-wrapper .group-block-content {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 0;
+}
+
+main[data-template*='index'] .hero__content-wrapper .text-block:first-child {
+  margin-bottom: 0.35rem;
+}
+
+main[data-template*='index'] .hero__content-wrapper .text-block:first-child p {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+main[data-template*='index'] .hero__content-wrapper h1 {
+  font-size: clamp(3.2rem, 6vw, 5.25rem);
+  line-height: 0.92;
+  margin: 0;
+  color: #fff;
+}
+
+main[data-template*='index'] .hero__content-wrapper .rte {
+  max-width: 26rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+main[data-template*='index'] .hero__content-wrapper .button,
+main[data-template*='index'] .hero__content-wrapper .button-secondary {
+  min-width: 10rem;
+  min-height: 2.75rem;
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+}
+
+main[data-template*='index'] .hero__content-wrapper .button {
+  box-shadow: none;
+}
+
+main[data-template*='index'] .hero__content-wrapper .button-secondary {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+main[data-template*='index'] .media-with-content {
+  align-items: center;
+  background: #fbf8f3;
+}
+
+main[data-template*='index'] .media-with-content .media-block,
+main[data-template*='index'] .media-with-content .media-block img {
+  min-height: 100%;
+}
+
+main[data-template*='index'] .media-with-content__content > .group-block-content {
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+main[data-template*='index'] .media-with-content__content h3 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  line-height: 1;
+  max-width: 12ch;
+}
+
+main[data-template*='index'] .media-with-content__content .rte {
+  max-width: 34rem;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+main[data-template*='index'] .section-resource-list__header,
+main[data-template*='index'] .section-resource-list__content {
+  margin-bottom: 1.5rem;
+}
+
+main[data-template*='index'] .ui-test-product-list .section-resource-list__header h3,
+main[data-template*='index'] .ui-test-collection-list .section-resource-list__content h3 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.05;
+}
+
+main[data-template*='index'] .ui-test-product-list .resource-list,
+main[data-template*='index'] .ui-test-collection-list .resource-list {
+  gap: 1.5rem;
+}
+
+main[data-template*='index'] .product-card,
+main[data-template*='index'] .collection-card,
+main[data-template*='index'] .featured-blog-posts-card {
+  border-radius: 0;
+}
+
+main[data-template*='index'] .product-card__content,
+main[data-template*='index'] .collection-card__inner,
+main[data-template*='index'] .featured-blog-posts-card__inner {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding-bottom: 0;
+}
+
+main[data-template*='index'] .product-card:hover .product-card__content,
+main[data-template*='index'] .collection-card:hover .collection-card__inner {
+  transform: none;
+  box-shadow: none;
+}
+
+main[data-template*='index'] .product-card__image,
+main[data-template*='index'] .card-gallery,
+main[data-template*='index'] .collection-card__image {
+  background: #efe9df;
+}
+
+main[data-template*='index'] .product-card :is(.h5, .h6, h4),
+main[data-template*='index'] .collection-card :is(.h5, .h6, h4) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+main[data-template*='index'] .product-card .price,
+main[data-template*='index'] .product-card .price * {
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+main[data-template*='index'] .ui-test-collection-list .collection-card.collection-card--image-bg {
+  aspect-ratio: 1.18 / 1;
+}
+
+main[data-template*='index'] .ui-test-collection-list .collection-card.collection-card--image-bg .collection-card__content {
+  padding: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+main[data-template*='index'] .ui-test-collection-list .collection-card.collection-card--image-bg .collection-card__content > * {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  color: #fff;
+}
+
+main[data-template*='index'] .shopify-section:has(.footer.section),
+main[data-template*='index'] .shopify-section:has(.footer-utilities) {
+  background: #f8f5ef;
+}
+
+main[data-template*='index'] + .shopify-section-group-footer-group .footer {
+  text-align: center;
+}
+
+main[data-template*='index'] + .shopify-section-group-footer-group .footer .email-signup {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+main[data-template*='index'] + .shopify-section-group-footer-group .footer .button,
+main[data-template*='index'] + .shopify-section-group-footer-group .footer .button-secondary {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+}
+
+@media screen and (max-width: 749px) {
+  main[data-template*='index'] .hero__container {
+    min-height: 74svh;
+  }
+
+  main[data-template*='index'] .hero__content-wrapper {
+    padding: 2rem 1.25rem;
+  }
+
+  main[data-template*='index'] .hero__content-wrapper h1 {
+    font-size: 2.7rem;
+  }
+
+  main[data-template*='index'] .hero__content-wrapper .button,
+  main[data-template*='index'] .hero__content-wrapper .button-secondary {
+    width: 100%;
+  }
+}
